@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "name": "liliphant",
+  "displayName": "Liliphant",
+  "version": "1.0.0",
+  "description": "Liliphant joins your meetings and remembers the work across all of them.",
+  "author": "Walkover",
+  "icon": "assets/liliphant-logo.png",
+  "category": "Productivity",
+  "exampleQueries": [],
+  "apps": [],
+  "mcpServers": [
+    "liliphant.mcp.json"
+  ],
+  "skills": []
+}

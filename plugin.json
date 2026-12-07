@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "liliphant",
+  "version": "1.0.0",
+  "description": "Liliphant joins your meetings and remembers the work across all of them.",
+  "author": {
+    "name": "Walkover",
+    "email": "yogesh@viasocket.com",
+    "url": "https://github.com/walkover-mcp"
+  },
+  "homepage": "https://liliphant.com",
+  "repository": "https://github.com/walkover-mcp/liliphant",
+  "license": "MIT",
+  "keywords": [
+    "liliphant",
+    "liliphant-mcp",
+    "liliphant-meetings"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "liliphant": {
+          "trust": "untrusted"
+        }
+      }
+    }
+  }
+}

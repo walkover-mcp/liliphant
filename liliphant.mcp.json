@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "mcpServers": {
+    "liliphant": {
+      "type": "streamable-http",
+      "url": "https://mcp.liliphant.com/mcp",
+      "description": "Liliphant joins your meetings and remembers the work across all of them."
+    }
+  }
+}

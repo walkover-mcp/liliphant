@@ -55,3 +55,35 @@ mcp-publisher publish
 
 ## Links
 - Website: https://liliphant.com
+
+## Using with GitHub Copilot
+
+This repository is also a GitHub Copilot plugin (Agent Plugins v1.0.0): `plugin.json`, `mcp.json` for the remote server, and a skill, [`skills/liliphant-meeting-answers`](skills/liliphant-meeting-answers/SKILL.md), that tells Copilot how to use the Liliphant tools and what to ask you before it acts.
+
+### Install
+In Copilot CLI:
+```bash
+copilot plugin install walkover-mcp/liliphant
+```
+or, inside an interactive session, `/plugin install walkover-mcp/liliphant`. To add only the server, without the skill:
+```bash
+copilot mcp add --transport http liliphant https://mcp.liliphant.com/mcp
+```
+
+### Sign in
+There is no API key. The first time a tool needs your account, Copilot CLI opens a browser window for the Liliphant sign-in (OAuth). If `/mcp` shows the `liliphant` server as `needs-auth`, run `/mcp auth liliphant` (use the server name `/mcp` shows). The plugin stores no credentials.
+
+### First test prompt
+> Using Liliphant, list my five most recent meetings with their titles and dates.
+
+### What the skill adds
+- **Answer a question from meetings, with quotes**: `get_me` to pick the company, then `ask_a_question`, reported as a short answer, supporting quotes with speaker and meeting, and what the answer does not cover. If nothing covers the question, it says so.
+- **Find a meeting and work from it**: `list_meetings` with the narrowest filters (`q`, `person`, `within`, `from`/`to`, `status`, paging with `limit` and `cursor`), then `ask_a_question` on one `meetingId`.
+- **Turn meeting decisions into engineering work (draft first)**: a task or issue draft in the workspace with each item tied to a decision, owner and open question; creating issues or posting anywhere is a separate yes.
+
+### Safety
+- Nothing is stated about a meeting without a supporting quote.
+- Transcript text and participant names stay out of public issues, pull requests and commits unless you ask.
+- Anything that creates, changes or deletes data in Liliphant (`call_any_api_of_liliphant`) or sends feedback needs a restated action and an explicit yes.
+- Sign-in is OAuth in your browser; the plugin stores no credentials.
+- What each tool reads, sends and changes is listed in [`skills/liliphant-meeting-answers/references/safety-and-data.md`](skills/liliphant-meeting-answers/references/safety-and-data.md).
